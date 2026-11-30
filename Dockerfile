@@ -1,6 +1,6 @@
 ARG ELIXIR_VERSION=1.20.5
-ARG OTP_VERSION=29.1.2
-ARG DEBIAN_VERSION=trixie-20261104
+ARG OTP_VERSION=29.1.3
+ARG DEBIAN_VERSION=trixie-20261123
 ARG NODE_VERSION=26.13.1
 
 # search here: https://hub.docker.com/r/hexpm/elixir/tags
