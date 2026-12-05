@@ -25,10 +25,18 @@ defmodule Client.FoodLogs.Entry.Query do
     do: from(entry in query, where: entry.food_log_id == ^log_id)
 
   def occurred_between(query, start_time, end_time) do
+    start_time = to_utc_naive(start_time)
+    end_time = to_utc_naive(end_time)
+
     from(entry in query,
       where: entry.occurred_at >= ^start_time,
       where: entry.occurred_at <= ^end_time,
       order_by: [asc: entry.occurred_at]
     )
   end
+
+  defp to_utc_naive(%DateTime{} = dt),
+    do: dt |> DateTime.shift_zone!("Etc/UTC") |> DateTime.to_naive()
+
+  defp to_utc_naive(%NaiveDateTime{} = naive), do: naive
 end
