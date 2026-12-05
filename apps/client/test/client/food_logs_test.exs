@@ -208,6 +208,23 @@ defmodule Client.FoodLogsTest do
       assert Enum.map(entries, & &1.id) == [inside.id]
     end
 
+    test "compares zoned bounds in UTC", %{scope: scope, log: log} do
+      evening = insert(:food_log_entry, food_log_id: log.id, occurred_at: ~N[2025-03-15 02:00:00])
+
+      _next_morning =
+        insert(:food_log_entry, food_log_id: log.id, occurred_at: ~N[2025-03-15 12:00:00])
+
+      entries =
+        FoodLogs.list_entries_occurred_between(
+          scope,
+          log.id,
+          DateTime.new!(~D[2025-03-14], ~T[00:00:00], "America/New_York"),
+          DateTime.new!(~D[2025-03-14], ~T[23:59:59], "America/New_York")
+        )
+
+      assert Enum.map(entries, & &1.id) == [evening.id]
+    end
+
     test "is empty for another user's log", %{scope: scope} do
       other_log = insert(:food_log)
       insert(:food_log_entry, food_log_id: other_log.id, occurred_at: ~N[2025-03-14 12:00:00])
