@@ -11,13 +11,18 @@
 msgid ""
 msgstr ""
 
-#: lib/client_web/templates/twitch/channel/show_live.html.heex:26
+#: lib/client_web/templates/twitch/channel/show_live.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Open stream"
 msgstr ""
 
-#: lib/client_web/templates/soap/order/new.html.heex:2
-#: lib/client_web/templates/soap/order/new.html.heex:2
+#: lib/client_web/components/core_components.ex:460
 #, elixir-autogen, elixir-format
-msgid "New order"
+msgid "Actions"
+msgstr ""
+
+#: lib/client_web/components/core_components.ex:80
+#: lib/client_web/components/core_components.ex:134
+#, elixir-autogen, elixir-format
+msgid "close"
 msgstr ""
