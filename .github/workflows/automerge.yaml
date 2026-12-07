@@ -42,6 +42,7 @@ jobs:
           ex_machina|semver-minor semver-patch
           finch|semver-minor semver-patch
           floki|semver-minor semver-patch
+          gettext|semver-minor semver-patch
           graphql|semver-minor semver-patch
           guardian|semver-minor semver-patch
           hackney|semver-minor semver-patch
