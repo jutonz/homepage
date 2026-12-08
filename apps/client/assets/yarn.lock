@@ -2807,6 +2807,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@urql/core@npm:^6.0.4":
+  version: 6.0.4
+  resolution: "@urql/core@npm:6.0.4"
+  dependencies:
+    "@0no-co/graphql.web": "npm:^1.0.13"
+    wonka: "npm:^6.3.2"
+  checksum: 10c0/b4c61bfb5dc7b74d3ab7d0261dc863be8de54cd3cd2b5175333c7aa90aef9a93bd1994bf1b077f19bb8fd1dd82f1b97aa2b4b307d119a5d7133f8ef8539ef113
+  languageName: node
+  linkType: hard
+
 "@urql/exchange-auth@npm:^3.0.0":
   version: 3.0.0
   resolution: "@urql/exchange-auth@npm:3.0.0"
@@ -2819,16 +2829,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@urql/exchange-graphcache@npm:^9.0.2":
-  version: 9.0.2
-  resolution: "@urql/exchange-graphcache@npm:9.0.2"
+"@urql/exchange-graphcache@npm:^9.0.3":
+  version: 9.0.3
+  resolution: "@urql/exchange-graphcache@npm:9.0.3"
   dependencies:
     "@0no-co/graphql.web": "npm:^1.0.13"
-    "@urql/core": "npm:^6.0.3"
+    "@urql/core": "npm:^6.0.4"
     wonka: "npm:^6.3.2"
   peerDependencies:
     "@urql/core": ^6.0.0
-  checksum: 10c0/338c54b572bc277f8fa7a8f100e146f60f2bbf2e2ed3d5a7767951b19e46543703a7fd30646cff9dbb633790e82e040afff29c64d25e42d01ad4eff768eefcef
+  checksum: 10c0/43feebeaa502a6acd734c03bfd329c8f7aec5bfa0cc463e53316af7bd06c12a3d0ce67bece6ee26a103077c1d5a135e3d2e104f1c690bfe5255538f37968c44f
   languageName: node
   linkType: hard
 
@@ -5687,7 +5697,7 @@ __metadata:
     "@types/node": "npm:^26.6.11"
     "@types/react": "npm:^19.3.3"
     "@urql/exchange-auth": "npm:^3.0.0"
-    "@urql/exchange-graphcache": "npm:^9.0.2"
+    "@urql/exchange-graphcache": "npm:^9.0.3"
     aphrodite: "npm:^2.4.0"
     autoprefixer: "npm:^10.7.1"
     caniuse-lite: "npm:^1.0.30001829"
