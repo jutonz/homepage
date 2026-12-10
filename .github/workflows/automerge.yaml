@@ -24,6 +24,7 @@ jobs:
         run: |
           # dependency|allowed-types (pipe-delimited)
           POLICIES="
+          @fontsource/roboto|semver-minor semver-patch
           @graphql-codegen/client-preset|semver-minor semver-patch
           @graphql-codegen/cli|semver-minor semver-patch
           @hookform/resolvers|semver-minor semver-patch
