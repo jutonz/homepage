@@ -70,6 +70,7 @@ jobs:
           tz|semver-minor semver-patch
           urql|semver-minor semver-patch
           wallaby|semver-minor semver-patch
+          websockex|semver-minor semver-patch
           "
 
           UPDATE_TYPE="${UPDATE_TYPE#version-update:}"
