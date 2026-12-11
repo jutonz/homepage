@@ -3154,6 +3154,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"caniuse-lite@npm:^1.0.30001832":
+  version: 1.0.30001832
+  resolution: "caniuse-lite@npm:1.0.30001832"
+  checksum: 10c0/089f61c4378c44f1bd9d699e3a9c4527e405473645f64fc830c3ffeaf783beb8c86e384b9d261d42d4b0739a4d99bd486527c70e257a536601e6aa013127bf28
+  languageName: node
+  linkType: hard
+
 "chalk@npm:^2.0.0, chalk@npm:^2.4.2":
   version: 2.4.2
   resolution: "chalk@npm:2.4.2"
@@ -5174,7 +5181,7 @@ __metadata:
     "@urql/exchange-graphcache": "npm:^9.0.3"
     aphrodite: "npm:^2.4.0"
     autoprefixer: "npm:^10.7.1"
-    caniuse-lite: "npm:^1.0.30001830"
+    caniuse-lite: "npm:^1.0.30001832"
     chart.js: "npm:^4.6.3"
     cssnano: "npm:^10.0.2"
     date-fns: "npm:^4.4.0"
