@@ -4715,10 +4715,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"phoenix@npm:1.8.17":
-  version: 1.8.17
-  resolution: "phoenix@npm:1.8.17"
-  checksum: 10c0/15387c7646674745501f9e4a363ca171b152c87b174d67205c41b4bd540271e8bde36df6fdf69c49320c949992474c7150a6a4eb3f37f1b8e5bfde806df02e82
+"phoenix@npm:1.8.18":
+  version: 1.8.18
+  resolution: "phoenix@npm:1.8.18"
+  checksum: 10c0/53093ebf1ad5febb6b3d0b2e80d537bb43c392861e5dd8031a3732ebf6d0edeeaae84454fa54c2ce113e144bcb76453266e401b791e2a8b1be93329266c4a242
   languageName: node
   linkType: hard
 
@@ -4729,10 +4729,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"phoenix_live_view@npm:1.2.15":
-  version: 1.2.15
-  resolution: "phoenix_live_view@npm:1.2.15"
-  checksum: 10c0/6f768fc2608c046b3b448a0fb1925822bac56c8ae9c10e833ab9e5f4c5bc12aeebb7ac35543316370f8e4890a315fbeb9de71ce24632704a3841ff054dc3b21d
+"phoenix_live_view@npm:1.2.16":
+  version: 1.2.16
+  resolution: "phoenix_live_view@npm:1.2.16"
+  checksum: 10c0/19915202cc7495e79eef036afa98a240296ab54a1861de85b7f4846bd32e4aa6aad506fe1525873bd1dcd4119d94895a75a67ddd8388b280a6cb765f41935dab
   languageName: node
   linkType: hard
 
@@ -5190,9 +5190,9 @@ __metadata:
     history: "npm:^5.3.0"
     jwt-decode: "npm:^4.0.0"
     notistack: "npm:^3.0.2"
-    phoenix: "npm:1.8.17"
+    phoenix: "npm:1.8.18"
     phoenix_html: "npm:4.4.0"
-    phoenix_live_view: "npm:1.2.15"
+    phoenix_live_view: "npm:1.2.16"
     postcss: "npm:^8.5.34"
     postcss-cli: "npm:^12.0.0"
     prettier: "npm:^3.10.2"
