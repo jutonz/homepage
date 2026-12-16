@@ -11,6 +11,8 @@ defmodule HomepageUmbrella.Mixfile do
       listeners: [Phoenix.CodeReloader],
       aliases: aliases(),
       dialyzer: [
+        flags: [:unmatched_returns, :error_handling, :extra_return, :missing_return],
+        list_unused_filters: true,
         plt_add_apps: ~w[mix]a,
         plt_core_path: "_plts",
         plt_file: {:no_warn, "_plts/homepage.plt"}
