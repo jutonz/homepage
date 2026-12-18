@@ -7,35 +7,8 @@ ARG NODE_VERSION=26.14.0
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
 ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
 
-################################################################################
-# node_builder
-################################################################################
 
-FROM node:${NODE_VERSION} AS node_builder
-
-ENV MIX_ENV=prod
-
-RUN mkdir -p /assets/apps/client/assets
-WORKDIR /assets/apps/client/assets
-
-COPY \
-  apps/client/assets/yarn.lock \
-  apps/client/assets/package.json \
-  apps/client/assets/.yarnrc.yml \
-  .
-# Node 25 and later do not bundle Corepack.
-RUN npm install --global corepack && yarn
-
-COPY apps/client/assets .
-
-RUN yarn bundle:css
-RUN yarn bundle:js
-
-################################################################################
-# builder
-################################################################################
-
-FROM ${BUILDER_IMAGE} AS builder
+FROM ${BUILDER_IMAGE} AS deps
 
 RUN apt-get update -y && apt-get install -y build-essential git \
     && apt-get clean && rm -f /var/lib/apt/lists/*_*
@@ -56,6 +29,42 @@ COPY apps/twitch/mix.exs apps/twitch/mix.exs
 COPY mix.exs mix.exs
 COPY mix.lock mix.lock
 RUN mix deps.get --only $MIX_ENV
+
+################################################################################
+# node_builder
+################################################################################
+
+FROM node:${NODE_VERSION} AS node_builder
+
+ENV MIX_ENV=prod
+
+RUN mkdir -p /assets/apps/client/assets
+WORKDIR /assets/apps/client/assets
+
+# package.json installs these from portal: paths into deps/, so yarn needs them first.
+COPY --from=deps /app/deps/phoenix /assets/deps/phoenix
+COPY --from=deps /app/deps/phoenix_html /assets/deps/phoenix_html
+COPY --from=deps /app/deps/phoenix_live_view /assets/deps/phoenix_live_view
+
+COPY \
+  apps/client/assets/yarn.lock \
+  apps/client/assets/package.json \
+  apps/client/assets/.yarnrc.yml \
+  .
+# Node 25 and later do not bundle Corepack.
+RUN npm install --global corepack && yarn
+
+COPY apps/client/assets .
+
+RUN yarn bundle:css
+RUN yarn bundle:js
+
+################################################################################
+# builder
+################################################################################
+
+FROM deps AS builder
+
 RUN mkdir config
 
 # copy compile-time config files before we compile dependencies

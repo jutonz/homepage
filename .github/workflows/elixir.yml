@@ -55,6 +55,20 @@ jobs:
       MIX_ENV: prod
     steps:
     - uses: actions/checkout@v7
+    - name: Set up Elixir
+      id: beam
+      uses: erlef/setup-beam@v1
+      with:
+        elixir-version: ${{ env.ELIXIR_VERSION }}
+        otp-version: ${{ env.ERLANG_VERSION }}
+    - name: Restore deps cache
+      uses: actions/cache@v6
+      with:
+        path: deps
+        key: v1-prod-deps-${{ steps.beam.outputs.otp-version }}-${{ steps.beam.outputs.elixir-version }}-${{ hashFiles('mix.lock') }}
+        restore-keys: v1-prod-deps-${{ steps.beam.outputs.otp-version }}-${{ steps.beam.outputs.elixir-version }}-
+    # yarn install reads phoenix, phoenix_html and phoenix_live_view from deps/.
+    - run: mix deps.get
     - name: Read .tool-versions
       uses: marocchino/tool-versions-action@v2
       id: versions

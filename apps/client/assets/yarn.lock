@@ -4715,26 +4715,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"phoenix@npm:1.8.19":
-  version: 1.8.19
-  resolution: "phoenix@npm:1.8.19"
-  checksum: 10c0/358d856ed321356385538220154855e25c5e1d8c79901b61f28802dadce55b79c41f31e86497724d40ec15c772c4d0a242b625d6e9b36daebac4aaa8d4bcf2bb
+"phoenix@portal:../../../deps/phoenix::locator=root-workspace-0b6124%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "phoenix@portal:../../../deps/phoenix::locator=root-workspace-0b6124%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
-"phoenix_html@npm:4.4.0":
-  version: 4.4.0
-  resolution: "phoenix_html@npm:4.4.0"
-  checksum: 10c0/7771592edaf6623e45eb946e17ea172a47b9563ec47167d99321ea69b3f0158eb2785ec767045d745bbbbb0b12a2dd77bb0fd6beee34bfc8b0dd30a53a789578
+"phoenix_html@portal:../../../deps/phoenix_html::locator=root-workspace-0b6124%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "phoenix_html@portal:../../../deps/phoenix_html::locator=root-workspace-0b6124%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
-"phoenix_live_view@npm:1.2.18":
-  version: 1.2.18
-  resolution: "phoenix_live_view@npm:1.2.18"
-  checksum: 10c0/40a65df156665fb628049602aa003d19d21d3cd9491d6ccfa6e06e6a075a2401f182c6a45ffd594b964f7a56c1324a8a01e9fc092735d5c23caf3285e2bb19db
+"phoenix_live_view@portal:../../../deps/phoenix_live_view::locator=root-workspace-0b6124%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "phoenix_live_view@portal:../../../deps/phoenix_live_view::locator=root-workspace-0b6124%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
 "picocolors@npm:^1.0.0, picocolors@npm:^1.1.1":
   version: 1.1.1
@@ -5190,9 +5187,9 @@ __metadata:
     history: "npm:^5.3.0"
     jwt-decode: "npm:^4.0.0"
     notistack: "npm:^3.0.2"
-    phoenix: "npm:1.8.19"
-    phoenix_html: "npm:4.4.0"
-    phoenix_live_view: "npm:1.2.18"
+    phoenix: "portal:../../../deps/phoenix"
+    phoenix_html: "portal:../../../deps/phoenix_html"
+    phoenix_live_view: "portal:../../../deps/phoenix_live_view"
     postcss: "npm:^8.5.35"
     postcss-cli: "npm:^12.0.0"
     prettier: "npm:^3.10.3"

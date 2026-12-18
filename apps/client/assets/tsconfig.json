@@ -15,6 +15,7 @@
     "strictNullChecks": true,
     "lib": ["dom", "esnext"],
     "noEmit": true,
+    "preserveSymlinks": true,
     "paths": {
       "@types": ["./js/utils/types.ts"],
       "@gql-types": ["./js/gql/graphql.ts"]
