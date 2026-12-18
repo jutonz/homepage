@@ -10,12 +10,20 @@ if config_env() == :prod do
     admin_password: System.fetch_env!("ADMIN_PASSWORD"),
     todoist_api_token: System.fetch_env!("TODOIST_API_TOKEN")
 
-  host = System.fetch_env!("PHX_HOST")
+  [primary_host | _] =
+    known_hosts =
+    "PHX_HOST"
+    |> System.fetch_env!()
+    |> String.split(",")
+    |> Enum.map(&String.trim/1)
+    |> Enum.reject(&(&1 == ""))
+
+  config :client, known_hosts: known_hosts
 
   config :client, ClientWeb.Endpoint,
-    url: [scheme: "https", port: 443, host: host],
+    url: [scheme: "https", port: 443, host: primary_host],
     http: [port: System.fetch_env!("PORT")],
-    check_origin: ["https://#{host}"],
+    check_origin: Enum.map(known_hosts, &"https://#{&1}"),
     secret_key_base: System.fetch_env!("SECRET_KEY_BASE")
 
   if System.get_env("PHX_SERVER") do
