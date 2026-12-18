@@ -18,19 +18,20 @@ defmodule Client.Awair.MonitorTest do
       Req.Test.json(conn, event_body)
     end)
 
-    {:ok, pid} = GenServer.start_link(Monitor, test_server())
-    Req.Test.allow(AirData, self(), pid)
+    pid = start_supervised!({Monitor, test_server()})
+    :ok = Req.Test.allow(AirData, self(), pid)
     send(pid, :poll)
+    _ = :sys.get_state(pid)
 
     event = %{
       data: AirData.from_json(event_body),
       name: "test"
     }
 
-    assert_receive(^event, 1000)
+    assert_received ^event
   end
 
   defp test_server do
-    %{name: "test", host: "http://localhost"}
+    [name: "test", host: "http://localhost", initial_poll: false]
   end
 end

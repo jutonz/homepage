@@ -14,7 +14,11 @@ defmodule Client.Awair.Monitor do
       "host" => server[:host]
     }
 
-    Process.send_after(self(), :poll, 0)
+    _ =
+      if Access.get(server, :initial_poll, true) do
+        Process.send_after(self(), :poll, 0)
+      end
+
     {:ok, state}
   end
 
