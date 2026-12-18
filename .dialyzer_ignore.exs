@@ -27,14 +27,7 @@ baseline = [
     {"lib/twitch/release.ex", :unmatched_return, 4},
     {"lib/twitch/release.ex", :unmatched_return, 9}
   ],
-  other: [
-    {"lib/client/application.ex", :unmatched_return, 28},
-    {"lib/client/ijust_event.ex", :unmatched_return, 113},
-    {"lib/client/influx/awair_subscriber.ex", :unmatched_return, 16},
-    {"lib/client/influx/awair_subscriber.ex", :unmatched_return, 22},
-    {"lib/client/release.ex", :unmatched_return, 4},
-    {"lib/client/release.ex", :unmatched_return, 9}
-  ]
+  other: []
 ]
 
 deliberate ++ Enum.flat_map(baseline, fn {_area, entries} -> entries end)
