@@ -179,12 +179,14 @@ defmodule Client.Factory do
 
   def repeatable_list_template_item_factory do
     %Client.RepeatableLists.TemplateItem{
+      position: sequence(:position, & &1),
       name: sequence(:name, &"item #{&1}")
     }
   end
 
   def repeatable_list_template_section_factory do
     %Client.RepeatableLists.TemplateSection{
+      position: sequence(:position, & &1),
       name: sequence(:name, &"section #{&1}")
     }
   end
@@ -198,12 +200,14 @@ defmodule Client.Factory do
 
   def repeatable_list_section_factory do
     %Client.RepeatableLists.Section{
+      position: sequence(:position, & &1),
       name: sequence(:name, &"section #{&1}")
     }
   end
 
   def repeatable_list_item_factory do
     %Client.RepeatableLists.Item{
+      position: sequence(:position, & &1),
       name: sequence(:name, &"item #{&1}")
     }
   end

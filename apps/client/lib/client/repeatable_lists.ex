@@ -69,6 +69,7 @@ defmodule Client.RepeatableLists do
     attrs
     |> Map.put("template_id", template_id)
     |> new_template_item_changeset()
+    |> put_next_position(TemplateItem, :template_id, template_id)
     |> Repo.insert()
   end
 
@@ -77,6 +78,7 @@ defmodule Client.RepeatableLists do
 
     %TemplateSection{}
     |> template_section_changeset(attrs)
+    |> put_next_position(TemplateSection, :template_id, template_id)
     |> Repo.insert()
   end
 
@@ -84,7 +86,20 @@ defmodule Client.RepeatableLists do
     attrs
     |> Map.put("list_id", list_id)
     |> new_item_changeset()
+    |> put_next_position(Item, :list_id, list_id)
     |> Repo.insert()
+  end
+
+  defp put_next_position(changeset, schema, scope_field, scope_id) do
+    highest =
+      Repo.one(
+        from(r in schema,
+          where: field(r, ^scope_field) == ^scope_id,
+          select: max(r.position)
+        )
+      )
+
+    Ecto.Changeset.put_change(changeset, :position, (highest || 0) + 1)
   end
 
   defdelegate create_list_from_template(template, params \\ %{}),
@@ -103,8 +118,15 @@ defmodule Client.RepeatableLists do
     |> Repo.one()
     |> Repo.preload(
       lists: [],
-      items: from(i in TemplateItem, where: is_nil(i.section_id)),
-      sections: :items
+      items:
+        from(i in TemplateItem,
+          where: is_nil(i.section_id),
+          order_by: [i.position, i.id]
+        ),
+      sections: {
+        from(s in TemplateSection, order_by: [s.position, s.id]),
+        items: from(i in TemplateItem, order_by: [i.position, i.id])
+      }
     )
   end
 
@@ -117,8 +139,15 @@ defmodule Client.RepeatableLists do
     )
     |> Repo.one()
     |> Repo.preload(
-      items: from(i in Item, where: is_nil(i.section_id)),
-      sections: [items: from(i in Item, order_by: i.inserted_at)],
+      items:
+        from(i in Item,
+          where: is_nil(i.section_id),
+          order_by: [i.position, i.id]
+        ),
+      sections: {
+        from(s in Section, order_by: [s.position, s.id]),
+        items: from(i in Item, order_by: [i.position, i.id])
+      },
       template: from(t in Template, order_by: t.inserted_at)
     )
   end

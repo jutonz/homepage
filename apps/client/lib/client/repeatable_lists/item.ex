@@ -13,6 +13,7 @@ defmodule Client.RepeatableLists.Item do
 
   schema "repeatable_list_items" do
     field(:name, :string)
+    field(:position, :integer)
     field(:completed_at, :naive_datetime)
     timestamps()
 
