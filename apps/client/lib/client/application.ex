@@ -9,18 +9,16 @@ defmodule Client.Application do
   def start(_type, _args) do
     redis_url = Application.get_env(:client, :redis_url)
 
-    children = [
-      Client.Repo,
-      {Redix, {redis_url, [name: :redix]}},
-      {Phoenix.PubSub, name: Client.PubSub},
-      ClientWeb.Endpoint,
-      Client.TwitchServer,
-      ClientWeb.Telemetry,
-      {Finch, name: ClientFinch},
-      # {Client.FileRenamer, path: @file_renamer_path},
-      Client.Influx.AwairSubscriber,
-      Client.Awair.Supervisor
-    ]
+    children =
+      [
+        Client.Repo,
+        {Redix, {redis_url, [name: :redix]}},
+        {Phoenix.PubSub, name: Client.PubSub},
+        ClientWeb.Endpoint,
+        Client.TwitchServer,
+        ClientWeb.Telemetry,
+        {Finch, name: ClientFinch}
+      ] ++ awair_subscriber_children() ++ [Client.Awair.Supervisor]
 
     # See https://hexdocs.pm/elixir/Supervisor.html for other strategies and
     # supported options
@@ -35,6 +33,10 @@ defmodule Client.Application do
     end
 
     Supervisor.start_link(children, opts)
+  end
+
+  defp awair_subscriber_children do
+    if Client.Influx.subscribe_awair?(), do: [Client.Influx.AwairSubscriber], else: []
   end
 
   # Tell Phoenix to update the endpoint configuration whenever the application

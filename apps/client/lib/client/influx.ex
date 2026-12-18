@@ -3,30 +3,32 @@ defmodule Client.Influx do
 
   @path "/api/v2/write"
   def write(line_data, bucket) do
-    query = Plug.Conn.Query.encode(%{org: org(), bucket: bucket})
-    url = host() <> @path <> "?" <> query
-    body = Client.Influx.LineData.to_string(line_data)
-
-    :post
-    |> Finch.build(url, headers(), body)
-    |> Finch.request(ClientFinch)
+    [
+      method: :post,
+      base_url: host(),
+      url: @path,
+      params: [org: org(), bucket: bucket],
+      headers: headers(),
+      body: Client.Influx.LineData.to_string(line_data)
+    ]
+    |> Keyword.merge(req_options())
+    |> Req.request()
     |> handle_response()
   end
 
-  def handle_response({:ok, %{status: 204} = resp}), do: {:ok, resp}
+  def subscribe_awair?(config \\ config()) do
+    Keyword.get(config, :subscribe_awair, true)
+  end
 
-  def handle_response({:ok, %{status: status, body: body} = resp}) do
+  defp handle_response({:ok, %{status: 204} = resp}), do: {:ok, resp}
+
+  defp handle_response({:ok, %{status: status, body: body} = resp}) do
     warn("Failed to write to InfluxDB (#{status}): #{inspect(body)}")
     {:error, resp}
   end
 
-  def handle_response({:error, %{status: status, body: body} = resp}) do
-    warn("Failed to write to InfluxDB (#{status}): #{inspect(body)}")
-    {:error, resp}
-  end
-
-  def handle_response({:error, err}) do
-    warn("Failed to write to InfluxDB (unknown)")
+  defp handle_response({:error, err}) do
+    warn("Failed to write to InfluxDB: #{Exception.message(err)}")
     {:error, err}
   end
 
@@ -40,6 +42,7 @@ defmodule Client.Influx do
   defp host, do: config()[:host]
   defp org, do: config()[:org]
   defp token, do: config()[:token]
+  defp req_options, do: config()[:req_options] || []
 
   defp headers do
     [

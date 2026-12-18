@@ -37,7 +37,12 @@ config :client, :awair,
     plug: {Req.Test, Client.Awair.AirData}
   ]
 
-config :client, :influx, log_errors: false
+config :client, :influx,
+  log_errors: false,
+  subscribe_awair: false,
+  req_options: [
+    plug: {Req.Test, Client.Influx}
+  ]
 
 config :wallaby,
   otp_app: :client,
