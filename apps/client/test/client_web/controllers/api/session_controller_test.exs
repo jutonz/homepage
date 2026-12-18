@@ -116,6 +116,35 @@ defmodule ClientWeb.Api.SessionControllerTest do
       |> get(response["url"])
       |> assert_redirected_to(redirect_path)
     end
+
+    test "builds the link on a known request host", %{conn: conn} do
+      token = Factory.insert(:api_token)
+      path = Routes.api_session_path(conn, :one_time_login_link, to: "/hello")
+
+      {response, _conn} =
+        %{conn | host: "home.jutonz.com"}
+        |> put_auth_header(token)
+        |> post(path)
+        |> json_response()
+
+      uri = URI.parse(response["url"])
+      assert uri.host == "home.jutonz.com"
+      assert uri.path == "/api/exchange"
+      assert %{"token" => _, "to" => "/hello"} = URI.decode_query(uri.query)
+    end
+
+    test "builds the link on the primary host for an unknown request host", %{conn: conn} do
+      token = Factory.insert(:api_token)
+      path = Routes.api_session_path(conn, :one_time_login_link)
+
+      {response, _conn} =
+        %{conn | host: "192.168.1.10"}
+        |> put_auth_header(token)
+        |> post(path)
+        |> json_response()
+
+      assert URI.parse(response["url"]).host == ClientWeb.Endpoint.host()
+    end
   end
 
   describe "logout" do

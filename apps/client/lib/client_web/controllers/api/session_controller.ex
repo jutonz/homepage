@@ -40,7 +40,7 @@ defmodule ClientWeb.Api.SessionController do
   def one_time_login_link(conn, params) do
     with user_id <- conn.assigns[:current_user_id],
          {:ok, jwt, _claims} <- Auth.single_use_jwt(user_id) do
-      url = "#{ClientWeb.Endpoint.url()}/api/exchange?token=#{jwt}"
+      url = "#{ClientWeb.Hosts.base_url(conn.host)}/api/exchange?token=#{jwt}"
 
       url =
         if params["to"] do

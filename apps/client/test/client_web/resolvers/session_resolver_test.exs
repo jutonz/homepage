@@ -23,4 +23,40 @@ defmodule ClientWeb.SessionResolverTest do
       assert current_user["id"]
     end
   end
+
+  describe "get_one_time_login_link" do
+    test "builds the link on a known request host", %{conn: conn} do
+      link = request_login_link(%{conn | host: "home.jutonz.com"})
+
+      uri = URI.parse(link)
+      assert uri.host == "home.jutonz.com"
+      assert uri.path == "/api/login"
+      assert %{"token" => _} = URI.decode_query(uri.query)
+    end
+
+    test "builds the link on the primary host for a primary request host", %{conn: conn} do
+      link = request_login_link(%{conn | host: ClientWeb.Endpoint.host()})
+
+      assert String.starts_with?(link, "#{ClientWeb.Endpoint.url()}/api/login?token=")
+    end
+
+    test "builds the link on the primary host for an unknown request host", %{conn: conn} do
+      link = request_login_link(%{conn | host: "192.168.1.10"})
+
+      assert String.starts_with?(link, "#{ClientWeb.Endpoint.url()}/api/login?token=")
+    end
+  end
+
+  defp request_login_link(conn) do
+    query = "{ getOneTimeLoginLink }"
+
+    res =
+      conn
+      |> TestUtils.setup_current_user()
+      |> post("/graphql", %{query: query})
+      |> json_response(200)
+
+    %{"data" => %{"getOneTimeLoginLink" => link}} = res
+    link
+  end
 end

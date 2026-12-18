@@ -4,7 +4,11 @@ defmodule ClientWeb.Plugs.Context do
   def init(opts), do: opts
 
   def call(conn, _opts) do
-    context = conn |> build_current_user_context
+    context =
+      conn
+      |> build_current_user_context()
+      |> Map.put(:request_host, conn.host)
+
     conn |> put_private(:absinthe, %{context: context})
   end
 
