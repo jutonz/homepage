@@ -11,13 +11,8 @@ defmodule ClientWeb.FeatureHelpers do
 
   def login(session, user) do
     session
-    |> visit("/#/login")
-    |> fill_in(fillable_field("email"), with: user.email)
-    |> fill_in(fillable_field("password"), with: user.password)
-    |> click(button("Login", disabled: false))
-    |> find(css("a", text: "Logout"))
-
-    session
+    |> visit("/?as=#{user.id}&to=/")
+    |> assert_has(css("a", text: "Logout"))
   end
 
   def wait_for_live_connected(session) do
@@ -31,6 +26,12 @@ defmodule ClientWeb.FeatureHelpers do
   def execute_script_sync(%{driver: driver} = session, script) do
     {:ok, value} = driver.execute_script(session, script, [])
     value
+  end
+
+  def wait_for_path(session, path) do
+    wait_for_condition(10, fn ->
+      if current_path(session) == path, do: {:ok, session}, else: :retry
+    end)
   end
 
   def wait_for_hash_path(session, path, time \\ DateTime.utc_now()) do

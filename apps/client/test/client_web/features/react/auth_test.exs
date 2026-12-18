@@ -13,9 +13,9 @@ defmodule ClientWeb.React.AuthTest do
       |> fill_in(fillable_field("email"), with: params[:email])
       |> fill_in(fillable_field("password"), with: params[:password])
       |> click(button("Signup"))
-      |> find(css("a", text: "Logout"))
+      |> wait_for_path("/")
+      |> assert_has(css("a", text: "Logout"))
 
-      assert current_path(session) == "/"
       assert Client.Repo.exists?(Client.User, email: params[:email])
     end
   end
@@ -25,7 +25,14 @@ defmodule ClientWeb.React.AuthTest do
       user = insert(:user)
 
       session
-      |> login(user)
+      |> visit("/#/login")
+      |> fill_in(fillable_field("email"), with: user.email)
+      |> fill_in(fillable_field("password"), with: user.password)
+      |> click(button("Login", disabled: false))
+      |> wait_for_path("/")
+      |> assert_has(css("a", text: "Logout"))
+
+      refute hash_path(session) == "#/login"
     end
   end
 
