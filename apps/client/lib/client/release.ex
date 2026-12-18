@@ -11,6 +11,6 @@ defmodule Client.Release do
   end
 
   defp load_app do
-    Application.load(:client)
+    :ok = Application.ensure_loaded(:client)
   end
 end

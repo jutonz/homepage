@@ -1,5 +1,6 @@
 defmodule Client.Application do
   use Application
+  require Logger
 
   # @file_renamer_path Application.compile_env!(:client, :file_renamer_path)
 
@@ -25,7 +26,13 @@ defmodule Client.Application do
     # supported options
     opts = [strategy: :one_for_one, name: Client.Supervisor]
 
-    :logger.add_handler(:sentry_handler, Sentry.LoggerHandler, %{})
+    case :logger.add_handler(:sentry_handler, Sentry.LoggerHandler, %{}) do
+      :ok ->
+        :ok
+
+      {:error, reason} ->
+        Logger.warning("Failed to add the Sentry logger handler: #{inspect(reason)}")
+    end
 
     Supervisor.start_link(children, opts)
   end

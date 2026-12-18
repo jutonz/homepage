@@ -13,14 +13,15 @@ defmodule Client.Influx.AwairSubscriber do
   end
 
   def handle_continue(:subscribe, state) do
-    Phoenix.PubSub.subscribe(Client.PubSub, "awair")
+    :ok = Phoenix.PubSub.subscribe(Client.PubSub, "awair")
     {:noreply, state}
   end
 
   def handle_info(%{data: _data, name: _name} = event, state) do
-    event
-    |> to_line_data()
-    |> Influx.write("data")
+    _ =
+      event
+      |> to_line_data()
+      |> Influx.write("data")
 
     {:noreply, state}
   end

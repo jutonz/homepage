@@ -110,12 +110,14 @@ defmodule Client.IjustEvent do
 
     {:ok, _occ} = occ |> Repo.delete()
 
-    if occ_count <= 1 do
-      event = IjustEvent |> Repo.get!(occ.ijust_event_id)
-      {:ok, _event} = event |> Repo.delete()
-    end
+    if occ_count <= 1, do: delete_event!(occ.ijust_event_id)
 
     {:ok, occ}
+  end
+
+  defp delete_event!(event_id) do
+    {:ok, _event} = IjustEvent |> Repo.get!(event_id) |> Repo.delete()
+    :ok
   end
 
   def add_occurrence_by_id(event_id) do
