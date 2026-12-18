@@ -16,16 +16,15 @@ Edit the right-hand column to match whatever vocabulary you actually use.
 
 ## Notes for this repo
 
-Issues live in Linear (see `docs/agents/issue-tracker.md`). Team `HOMEP` has **no labels defined
-yet**, so there are no pre-existing names to collide with. Linear will not create a label on
-first use — create it once, then apply it:
+Issues live in the `HOMEP` project of `hprb` (see `docs/agents/issue-tracker.md`). All `hprb`
+projects share one set of labels. `needs-triage`, `ready-for-agent`, and `ready-for-human`
+exist; `needs-info` and `wontfix` do not. `hprb` does not create a label on first use, so
+create it once, then apply it:
 
 ```bash
-linear label create --team HOMEP        # then apply:
-linear issue update <id> --add-label needs-triage
+hprb label create needs-info
+hprb issue update HOMEP-123 --add-label needs-info
 ```
 
-Check what already exists with `linear label list --team HOMEP`.
-
-Use `--add-label` / `--remove-label` to change labels incrementally. Bare `-l/--label` replaces
-the issue's entire label set, which will silently drop triage labels applied earlier.
+Check what already exists with `hprb label list`. Use `--add-label` / `--remove-label` to
+change labels; each flag keeps the other labels on the issue.

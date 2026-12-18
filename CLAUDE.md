@@ -99,34 +99,33 @@ Production secrets are in `secrets.txt.encrypted`. Decrypt with `./bin/decrypt_s
 
 ## Issue Tracker
 
-This project uses **Linear** for issue tracking, driven by the [`linear` CLI](https://github.com/schpet/linear-cli).
-Issues live in team `HOMEP`; workspace and team are configured in `.linear.toml`.
+Issues live in the `HOMEP` project of the homepage-rb app (https://app.jutonz.com), managed
+with the `hprb` CLI. Do not use Linear, which still serves stale copies of the HOMEP issues.
 
 ### Quick Reference
 
 ```bash
-linear issue list                       # Your unstarted issues
-linear issue view <id>                  # View issue details
-linear issue start <id>                 # Claim it and cut a branch
-linear issue id                         # Which issue is this branch for?
-linear issue pr                         # Open a PR for the current branch's issue
-linear issue update <id> -s "In Review" # PR is open, awaiting review
+hprb issue list --project HOMEP                                    # Open issues
+hprb issue view <id>                                               # View issue details
+hprb issue update <id> --status in_progress                        # Start work
+hprb issue update <id> --status in_review --pr-url <url>           # PR is open, awaiting review
+hprb issue create --project HOMEP --title "..." --description-file <path>
 ```
 
 ### Rules
 
-- Use `linear` for ALL durable task tracking — do NOT use GitHub Issues or markdown TODO
+- Use `hprb` for ALL durable task tracking — do NOT use GitHub Issues or markdown TODO
   lists. TodoWrite is fine for a single turn's execution checklist, but it is not project state.
-- An issue reaches `Done` only after its PR merges. While the PR is open it sits in `In Review`.
+- An issue reaches `done` only after its PR merges. While the PR is open it sits in `in_review`.
 - Full conventions live in `docs/agents/issue-tracker.md`.
 
 ## Session Completion
 
 Subordinate to explicit user, repository, and orchestrator instructions.
 
-1. **File issues for remaining work** — `linear issue create` for anything needing follow-up
+1. **File issues for remaining work** — `hprb issue create --project HOMEP` for anything needing follow-up
 2. **Run quality gates** (if code changed) — tests, linters, builds
-3. **Update issue status** — move work to `In Review` once its PR is open; leave `Done` for merge
+3. **Update issue status** — move work to `in_review` once its PR is open; leave `done` for merge
 4. **Report, do not push** — run `git status`, then summarize changed files, validation results,
    and the commands you would run next. Do not commit, push, or open a PR without being asked.
 
@@ -134,7 +133,7 @@ Subordinate to explicit user, repository, and orchestrator instructions.
 
 ### Issue tracker
 
-Issues live in Linear (team `HOMEP`) and are managed with the `linear` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in the `HOMEP` project and are managed with the `hprb` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
