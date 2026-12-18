@@ -13,6 +13,7 @@ defmodule Client.RepeatableLists.TemplateSection do
 
   schema "repeatable_list_template_sections" do
     field(:name, :string)
+    field(:position, :integer)
     timestamps()
 
     belongs_to(:template, Template, type: :binary_id)

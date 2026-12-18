@@ -5,7 +5,6 @@ defmodule Client.RepeatableLists.CreateListFromTemplate do
 
   alias Client.RepeatableLists.{
     List,
-    Section,
     TemplateItem,
     TemplateSection
   }
@@ -24,62 +23,44 @@ defmodule Client.RepeatableLists.CreateListFromTemplate do
         |> RepeatableLists.list_changeset(list_params)
         |> Repo.insert()
 
-      {:ok, _result} =
-        template
-        |> section_attrs(list)
-        |> Enum.reduce(Ecto.Multi.new(), fn section_cset, multi ->
-          Ecto.Multi.insert(multi, :rand.uniform(), section_cset)
-        end)
-        |> Repo.transaction()
-
-      {:ok, _result} =
-        template
-        |> item_attrs(list)
-        |> Enum.reduce(Ecto.Multi.new(), fn item_cset, multi ->
-          Ecto.Multi.insert(multi, :rand.uniform(), item_cset)
-        end)
-        |> Repo.transaction()
+      section_ids = copy_sections(template, list)
+      copy_items(template, list, section_ids)
 
       list
     end)
   end
 
-  defp section_attrs(template, list) do
-    from(
-      ts in TemplateSection,
-      where: ts.template_id == ^template.id,
-      select: %{
-        name: ts.name,
-        template_id: ts.template_id,
-        template_section_id: ts.id
-      }
-    )
+  defp copy_sections(template, list) do
+    from(ts in TemplateSection, where: ts.template_id == ^template.id)
     |> Repo.all()
-    |> Enum.map(fn attrs ->
-      attrs
-      |> Map.put(:list_id, list.id)
-      |> RepeatableLists.new_section_changeset()
+    |> Map.new(fn template_section ->
+      {:ok, section} =
+        %{
+          name: template_section.name,
+          list_id: list.id,
+          template_section_id: template_section.id
+        }
+        |> RepeatableLists.new_section_changeset()
+        |> Ecto.Changeset.put_change(:position, template_section.position)
+        |> Repo.insert()
+
+      {template_section.id, section.id}
     end)
   end
 
-  defp item_attrs(template, list) do
-    from(
-      ti in TemplateItem,
-      where: ti.template_id == ^template.id,
-      left_join: ts in assoc(ti, :section),
-      left_join: s in Section,
-      on: s.template_section_id == ts.id,
-      select: %{
-        name: ti.name,
-        template_id: ti.template_id,
-        section_id: s.id
-      }
-    )
+  defp copy_items(template, list, section_ids) do
+    from(ti in TemplateItem, where: ti.template_id == ^template.id)
     |> Repo.all()
-    |> Enum.map(fn attrs ->
-      attrs
-      |> Map.put(:list_id, list.id)
-      |> RepeatableLists.new_item_changeset()
+    |> Enum.each(fn template_item ->
+      {:ok, _item} =
+        %{
+          name: template_item.name,
+          list_id: list.id,
+          section_id: Map.get(section_ids, template_item.section_id)
+        }
+        |> RepeatableLists.new_item_changeset()
+        |> Ecto.Changeset.put_change(:position, template_item.position)
+        |> Repo.insert()
     end)
   end
 end

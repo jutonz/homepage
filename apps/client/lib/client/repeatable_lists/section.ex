@@ -14,6 +14,7 @@ defmodule Client.RepeatableLists.Section do
 
   schema "repeatable_list_sections" do
     field(:name, :string)
+    field(:position, :integer)
     timestamps()
 
     belongs_to(:list, List, type: :binary_id)
