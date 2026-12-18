@@ -36,6 +36,8 @@ yarn typecheck    # TypeScript type checking
 yarn codegen      # Regenerate GraphQL types (requires server running on :4000)
 ```
 
+Run `mix deps.get` before `yarn install`, because `package.json` installs `phoenix`, `phoenix_html` and `phoenix_live_view` from the umbrella `deps/` directory.
+
 ### Running Playwright Tests
 
 Start the test server first, then run Playwright:

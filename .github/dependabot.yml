@@ -9,6 +9,9 @@ updates:
   open-pull-requests-limit: 10
   ignore:
   - dependency-name: "@types/node"
+  - dependency-name: "phoenix"
+  - dependency-name: "phoenix_html"
+  - dependency-name: "phoenix_live_view"
   groups:
     graphql_codegen:
       patterns:
