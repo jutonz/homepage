@@ -2,6 +2,14 @@ defmodule Client.Trains.Engine do
   use Ecto.Schema
   import Ecto.Changeset
 
+  @type t :: %__MODULE__{
+          id: integer() | nil,
+          user_id: integer() | nil,
+          number: integer() | nil,
+          inserted_at: DateTime.t() | nil,
+          updated_at: DateTime.t() | nil
+        }
+
   schema "train_engines" do
     belongs_to(:user, Client.User)
     has_many(:engine_sightings, Client.Trains.EngineSighting)
@@ -12,6 +20,7 @@ defmodule Client.Trains.Engine do
 
   @required_params ~w[number user_id]a
 
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(engine, params) do
     engine
     |> cast(params, @required_params)

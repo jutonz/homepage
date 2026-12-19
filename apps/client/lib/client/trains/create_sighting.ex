@@ -9,9 +9,8 @@ defmodule Client.Trains.CreateSighting do
   }
 
   @spec create_sighting(map()) ::
-          {:ok, list(Sighting.t())}
+          {:ok, Sighting.t()}
           | {:error, Ecto.Changeset.t()}
-
   def create_sighting(params) do
     %Sighting{}
     |> Sighting.changeset(params)
