@@ -1,31 +1,19 @@
 defmodule Client.Trains.CreateSighting do
-  import Ecto.Changeset
-
   alias Client.{
     Repo,
     Trains,
     Trains.EngineSighting,
-    Trains.Sighting
+    Trains.Sighting,
+    Trains.SightingInput
   }
 
-  @spec create_sighting(map()) ::
+  @spec create_sighting(SightingInput.t()) ::
           {:ok, Sighting.t()}
           | {:error, Ecto.Changeset.t()}
-  def create_sighting(params) do
-    %Sighting{}
-    |> Sighting.changeset(params)
-    |> insert()
-  end
-
-  defp insert(%Ecto.Changeset{valid?: false} = changeset) do
-    changeset = Map.put(changeset, :action, :insert)
-    {:error, changeset}
-  end
-
-  defp insert(changeset) do
+  def create_sighting(%SightingInput{} = input) do
     Repo.transaction(fn ->
-      with {:ok, engines} <- ensure_engines(changeset),
-           {:ok, sighting} <- Repo.insert(changeset),
+      with {:ok, engines} <- ensure_engines(input),
+           {:ok, sighting} <- insert_sighting(input),
            {:ok, _engine_sightings} <- insert_engine_sightings(engines, sighting.id) do
         sighting
       else
@@ -34,10 +22,12 @@ defmodule Client.Trains.CreateSighting do
     end)
   end
 
-  defp ensure_engines(changeset) do
-    numbers = fetch_change!(changeset, :numbers)
-    user_id = fetch_change!(changeset, :user_id)
+  defp insert_sighting(input) do
+    params = Map.take(input, [:cars, :direction, :log_id, :sighted_at])
+    %Sighting{} |> Sighting.changeset(params) |> Repo.insert()
+  end
 
+  defp ensure_engines(%SightingInput{numbers: numbers, user_id: user_id}) do
     engines =
       Enum.map(numbers, fn number ->
         case ensure_engine(%{number: number, user_id: user_id}) do
