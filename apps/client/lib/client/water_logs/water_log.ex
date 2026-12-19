@@ -2,6 +2,14 @@ defmodule Client.WaterLogs.WaterLog do
   use Ecto.Schema
   alias Client.WaterLogs.WaterLog
 
+  @type t :: %__MODULE__{
+          id: Ecto.UUID.t() | nil,
+          name: String.t() | nil,
+          user_id: integer | nil,
+          inserted_at: NaiveDateTime.t() | nil,
+          updated_at: NaiveDateTime.t() | nil
+        }
+
   @primary_key {:id, :binary_id, autogenerate: true}
 
   schema "water_logs" do
@@ -10,6 +18,7 @@ defmodule Client.WaterLogs.WaterLog do
     timestamps()
   end
 
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(%WaterLog{} = log, attrs \\ %{}) do
     log
     |> Ecto.Changeset.cast(attrs, ~w[name]a)
