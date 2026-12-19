@@ -3,7 +3,7 @@ defmodule Twitch.Api.Response do
 
   @type t :: %__MODULE__{
           code: integer() | :error | nil,
-          data: map() | nil,
+          data: map() | String.t() | nil,
           request: Request.t() | nil
         }
   defstruct [:code, :data, :request]

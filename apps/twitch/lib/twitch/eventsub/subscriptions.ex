@@ -10,6 +10,7 @@ defmodule Twitch.Eventsub.Subscriptions do
     Eventsub.Subscriptions.MakeRequest,
     Eventsub.Subscriptions.Update,
     Repo,
+    Util.Interactible,
     Util.Interactor
   }
 
@@ -17,7 +18,7 @@ defmodule Twitch.Eventsub.Subscriptions do
     Repo.all(Subscription)
   end
 
-  @spec create(MakeRequest.options()) :: {:ok, any()} | {:error, any()}
+  @spec create(MakeRequest.options()) :: Interactible.result()
   def create(options) do
     Interactor.perform(%{}, [
       {Create, [options]},
@@ -50,6 +51,7 @@ defmodule Twitch.Eventsub.Subscriptions do
     Callback.perform(subscription, body)
   end
 
+  @spec destroy(Subscription.t()) :: Interactible.result()
   def destroy(subscription) do
     Interactor.perform(%{}, [
       {DestroyOnTwitch, [subscription]},

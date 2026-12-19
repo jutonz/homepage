@@ -47,6 +47,10 @@ defmodule Twitch.StreamelementsSubscription do
     Process.send_after(self(), :ping, @thity_seconds)
   end
 
+  def handle_cast(_message, state) do
+    {:ok, state}
+  end
+
   def handle_info(:ping, state) do
     ping()
     schedule_ping()
