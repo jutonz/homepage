@@ -31,7 +31,7 @@ defmodule Twitch.Channel do
       })
       |> Repo.insert()
 
-    Twitch.ChannelSubscriptionSupervisor.subscribe_to_channel(channel, twitch_user)
+    _ = Twitch.ChannelSubscriptionSupervisor.subscribe_to_channel(channel, twitch_user)
 
     {:ok, channel}
   end
@@ -45,7 +45,7 @@ defmodule Twitch.Channel do
       )
 
     if channel do
-      Twitch.ChannelSubscriptionSupervisor.unsubscribe_from_channel(channel, twitch_user)
+      _ = Twitch.ChannelSubscriptionSupervisor.unsubscribe_from_channel(channel, twitch_user)
       Repo.delete(channel)
     end
 

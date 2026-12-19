@@ -1,4 +1,9 @@
 defmodule Twitch.Util.Interactor do
+  alias Twitch.Util.Interactible
+
+  @type step :: {module(), list()}
+
+  @spec perform(Interactible.context(), [step()]) :: Interactible.result()
   def perform(context, steps) do
     perform_steps(:up, context, [], steps)
   end

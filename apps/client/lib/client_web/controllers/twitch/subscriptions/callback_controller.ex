@@ -15,16 +15,18 @@ defmodule ClientWeb.Twitch.Subscriptions.CallbackController do
         send_resp(conn, 200, params["challenge"])
 
       "notification" ->
-        params["id"]
-        |> Subscriptions.get()
-        |> Subscriptions.callback(params)
+        _ =
+          params["id"]
+          |> Subscriptions.get()
+          |> Subscriptions.callback(params)
 
         send_resp(conn, 204, "")
 
       "revocation" ->
-        params["id"]
-        |> Subscriptions.get()
-        |> Subscriptions.destroy()
+        _ =
+          params["id"]
+          |> Subscriptions.get()
+          |> Subscriptions.destroy()
 
         send_resp(conn, 204, "")
 

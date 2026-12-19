@@ -5,6 +5,9 @@ defmodule Twitch.ApiClient do
     Response
   }
 
+  @type result :: {:ok, Response.t()} | {:error, Response.t()}
+
+  @spec make_request(Request.t()) :: result()
   def make_request(request) do
     request
     |> authorize()

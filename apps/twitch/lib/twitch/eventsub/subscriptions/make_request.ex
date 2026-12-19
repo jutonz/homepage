@@ -2,6 +2,7 @@ defmodule Twitch.Eventsub.Subscriptions.MakeRequest do
   @behaviour Twitch.Util.Interactible
 
   alias Twitch.Eventsub.Subscription
+  alias Twitch.Util.Interactible
 
   @type options :: %{
           type: String.t(),
@@ -9,7 +10,7 @@ defmodule Twitch.Eventsub.Subscriptions.MakeRequest do
           version: non_neg_integer()
         }
 
-  @spec up(map(), [options()]) :: {:ok, any()} | {:error, any()}
+  @spec up(Interactible.context(), [options()]) :: Interactible.result()
   def up(context, [options]) do
     {status, response} =
       context

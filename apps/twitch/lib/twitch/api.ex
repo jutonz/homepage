@@ -29,35 +29,41 @@ defmodule Twitch.Api do
     Api.Kraken.connection(:get, path, params: params)
   end
 
+  @spec user(String.t() | [String.t()]) :: ApiClient.result()
   def user(username) do
     username
     |> Api.Users.list_by_login()
     |> ApiClient.make_request()
   end
 
+  @spec streams(String.t() | [String.t()]) :: ApiClient.result()
   def streams(login) do
     login
     |> Api.Streams.list_by_login()
     |> ApiClient.make_request()
   end
 
+  @spec list_eventsub_subscriptions() :: ApiClient.result()
   def list_eventsub_subscriptions do
     Api.Eventsub.Subscriptions.list()
     |> ApiClient.make_request()
   end
 
+  @spec create_eventsub_subscription(map()) :: ApiClient.result()
   def create_eventsub_subscription(body) do
     body
     |> Api.Eventsub.Subscriptions.create()
     |> ApiClient.make_request()
   end
 
+  @spec get_eventsub_subscription(String.t()) :: ApiClient.result()
   def get_eventsub_subscription(twitch_id) do
     twitch_id
     |> Api.Eventsub.Subscriptions.get()
     |> ApiClient.make_request()
   end
 
+  @spec delete_eventsub_subscription(String.t()) :: ApiClient.result()
   def delete_eventsub_subscription(id) do
     id
     |> Api.Eventsub.Subscriptions.delete()

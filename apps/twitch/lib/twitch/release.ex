@@ -11,6 +11,7 @@ defmodule Twitch.Release do
   end
 
   defp load_app do
-    Application.load(:client)
+    _ = Application.load(:client)
+    :ok
   end
 end

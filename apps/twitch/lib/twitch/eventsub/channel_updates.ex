@@ -6,6 +6,7 @@ defmodule Twitch.Eventsub.ChannelUpdates do
     Repo
   }
 
+  @spec list_by_user_id(String.t()) :: [Update.t()]
   def list_by_user_id(user_id) do
     query = from(u in Update, where: u.twitch_user_id == ^user_id)
 
@@ -14,6 +15,7 @@ defmodule Twitch.Eventsub.ChannelUpdates do
     |> Repo.all()
   end
 
+  @spec create(map()) :: {:ok, Update.t()} | {:error, Ecto.Changeset.t()}
   def create(attrs) do
     %Update{}
     |> Update.changeset(attrs)

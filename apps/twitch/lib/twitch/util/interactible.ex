@@ -1,4 +1,8 @@
 defmodule Twitch.Util.Interactible do
-  @callback up(any(), any()) :: {:ok, any()} | {:error, any()}
-  @callback down(any(), any()) :: {:ok, any()} | {:error, any()}
+  @type context :: map()
+
+  @type result :: {:ok, context()} | {:error, context()}
+
+  @callback up(context(), list()) :: result()
+  @callback down(context(), list()) :: result()
 end

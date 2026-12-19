@@ -8,11 +8,12 @@ defmodule Twitch.ChannelSubscriptionSupervisor do
   end
 
   def init(_arg) do
-    if console?() do
-      IO.puts("[❗️] CONSOLE is set. Skipping subscription setup.")
-    else
-      spawn(&resubscribe/0)
-    end
+    _ =
+      if console?() do
+        IO.puts("[❗️] CONSOLE is set. Skipping subscription setup.")
+      else
+        spawn(&resubscribe/0)
+      end
 
     DynamicSupervisor.init(strategy: :one_for_one)
   end
