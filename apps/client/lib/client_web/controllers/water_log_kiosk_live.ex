@@ -8,6 +8,7 @@ defmodule ClientWeb.WaterLogKioskLive do
     WaterLogs
   }
 
+  alias Client.WaterLogs.DispensedAmount
   alias Client.WaterLogs.WaterLog
   alias ClientWeb.Router.Helpers, as: Routes
 
@@ -111,21 +112,11 @@ defmodule ClientWeb.WaterLogKioskLive do
     today_amount = List.last(data)
     previous_dispensed_today = socket.assigns[:previous_dispensed_today] || today_amount.amount
     new_amount = %{today_amount | amount: previous_dispensed_today + ml}
-    data = List.replace_at(data, -1, new_amount)
-
-    max_amount = data |> Enum.map(& &1.amount) |> Enum.max()
 
     data =
-      Enum.map(data, fn amount ->
-        percentage =
-          if amount.amount == 0 do
-            0
-          else
-            amount.amount / max_amount * 100
-          end
-
-        Map.put(amount, :percentage, percentage)
-      end)
+      data
+      |> List.replace_at(-1, new_amount)
+      |> DispensedAmount.with_percentages()
 
     assigns = %{
       dispensed_now: ml,
