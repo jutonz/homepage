@@ -3,10 +3,17 @@ defmodule Client.Trains.Sighting do
   import Ecto.Changeset
 
   @type t :: %__MODULE__{
-          cars: non_neg_integer(),
-          direction: String.t(),
-          log_id: String.t(),
-          sighted_at: DateTime.t()
+          id: integer() | nil,
+          log_id: integer() | nil,
+          cars: integer() | nil,
+          direction: String.t() | nil,
+          sighted_at: DateTime.t() | nil,
+          sighted_date: Date.t() | nil,
+          sighted_time: Time.t() | nil,
+          user_id: integer() | nil,
+          numbers: [integer()] | nil,
+          inserted_at: DateTime.t() | nil,
+          updated_at: DateTime.t() | nil
         }
 
   schema "train_sightings" do
@@ -40,6 +47,7 @@ defmodule Client.Trains.Sighting do
 
   @params @required_params ++ @optional_params
 
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(sighting, params) do
     sighting
     |> cast(params, @params)
