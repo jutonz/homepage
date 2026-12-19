@@ -3,9 +3,12 @@ defmodule Client.ApiTokens.ApiToken do
   alias Client.ApiTokens.ApiToken
 
   @type t :: %__MODULE__{
-          token: String.t(),
+          id: binary() | nil,
+          token: String.t() | nil,
           description: String.t() | nil,
-          user_id: integer
+          user_id: integer() | nil,
+          inserted_at: NaiveDateTime.t() | nil,
+          updated_at: NaiveDateTime.t() | nil
         }
 
   @primary_key {:id, :binary_id, autogenerate: true}
@@ -17,6 +20,7 @@ defmodule Client.ApiTokens.ApiToken do
     timestamps()
   end
 
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(%ApiToken{} = token, attrs \\ %{}) do
     token
     |> Ecto.Changeset.cast(attrs, ~w[description]a)
@@ -26,6 +30,7 @@ defmodule Client.ApiTokens.ApiToken do
     |> Ecto.Changeset.unique_constraint(:description, name: :api_tokens_user_id_description_index)
   end
 
+  @spec maybe_gen_token(Ecto.Changeset.t(t())) :: Ecto.Changeset.t(t())
   def maybe_gen_token(changeset) do
     case Ecto.Changeset.get_field(changeset, :token) do
       nil -> Ecto.Changeset.put_change(changeset, :token, gen_token())
@@ -33,5 +38,6 @@ defmodule Client.ApiTokens.ApiToken do
     end
   end
 
+  @spec gen_token() :: String.t()
   def gen_token, do: Ecto.UUID.generate()
 end

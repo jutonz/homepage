@@ -20,18 +20,23 @@ defmodule Client.ApiTokens do
   alias Client.Repo
   alias Client.Scope
 
+  @spec new_changeset() :: Ecto.Changeset.t(ApiToken.t())
   def new_changeset,
     do: ApiToken.changeset(%ApiToken{})
 
+  @spec list(Scope.t()) :: [ApiToken.t()]
   def list(%Scope{} = scope),
     do: ApiToken |> Query.owned_by(scope) |> Repo.all()
 
+  @spec get(Scope.t(), Ecto.UUID.t()) :: ApiToken.t() | nil
   def get(%Scope{} = scope, id),
     do: ApiToken |> Query.owned_by(scope) |> Repo.get(id)
 
+  @spec get!(Scope.t(), Ecto.UUID.t()) :: ApiToken.t()
   def get!(%Scope{} = scope, id),
     do: ApiToken |> Query.owned_by(scope) |> Repo.get!(id)
 
+  @spec get_by_description(Scope.t(), String.t()) :: ApiToken.t() | nil
   def get_by_description(%Scope{} = scope, description) do
     ApiToken
     |> Query.owned_by(scope)
@@ -39,12 +44,15 @@ defmodule Client.ApiTokens do
     |> Repo.one()
   end
 
+  @spec create(Scope.t(), map()) :: {:ok, ApiToken.t()} | {:error, Ecto.Changeset.t(ApiToken.t())}
   def create(%Scope{} = scope, params) do
     %ApiToken{user_id: scope.user.id}
     |> ApiToken.changeset(params)
     |> Repo.insert()
   end
 
+  @spec delete(Scope.t(), Ecto.UUID.t()) ::
+          {:ok, ApiToken.t()} | {:error, Ecto.Changeset.t(ApiToken.t())}
   def delete(%Scope{} = scope, id),
     do: scope |> get!(id) |> Repo.delete()
 end
