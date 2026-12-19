@@ -21,7 +21,7 @@ defmodule ClientWeb.TrainLogs.AddSightingButton do
 
   defp render_form(assigns) do
     ~H"""
-    <.form :let={form} for={@changeset} phx-submit="save" phx-target={@myself}>
+    <.form :let={form} for={@changeset} as={:sighting} phx-submit="save" phx-target={@myself}>
       <div class="flex flex-1 flex-col mt-2">
         <div class="flex flex-row">
           {label(form, :sighted_date, "Date")}
@@ -161,8 +161,13 @@ defmodule ClientWeb.TrainLogs.AddSightingButton do
       |> Map.put(:log_id, socket.assigns[:log_id])
       |> Map.put(:numbers, engines)
 
+    result =
+      with {:ok, input} <- Trains.new_sighting_input(sighting_params) do
+        Trains.create_sighting(input)
+      end
+
     assigns =
-      case Trains.create_sighting(sighting_params) do
+      case result do
         {:ok, _sighting} ->
           # TODO: Add this sighting to the list
           send(self(), :reload_sightings)

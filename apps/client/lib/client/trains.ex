@@ -6,7 +6,8 @@ defmodule Client.Trains do
     Trains.CreateSighting,
     Trains.Engine,
     Trains.Log,
-    Trains.Sighting
+    Trains.Sighting,
+    Trains.SightingInput
   }
 
   ##############################################################################
@@ -64,18 +65,18 @@ defmodule Client.Trains do
   # Sightings
   ##############################################################################
 
-  @spec new_sighting_changeset(map()) :: Ecto.Changeset.t(Sighting.t())
+  @spec new_sighting_changeset(map()) :: Ecto.Changeset.t(SightingInput.t())
   def new_sighting_changeset(params \\ %{}) do
-    sighting_changeset(%Sighting{}, params)
+    SightingInput.changeset(params)
   end
 
-  @spec sighting_changeset(Sighting.t(), map()) :: Ecto.Changeset.t(Sighting.t())
-  def sighting_changeset(sighting, params) do
-    Sighting.changeset(sighting, params)
-  end
+  @spec new_sighting_input(map()) ::
+          {:ok, SightingInput.t()} | {:error, Ecto.Changeset.t(SightingInput.t())}
+  defdelegate new_sighting_input(params), to: SightingInput, as: :new
 
-  @spec create_sighting(map()) :: {:ok, Sighting.t()} | {:error, Ecto.Changeset.t()}
-  defdelegate create_sighting(params), to: CreateSighting
+  @spec create_sighting(SightingInput.t()) ::
+          {:ok, Sighting.t()} | {:error, Ecto.Changeset.t()}
+  defdelegate create_sighting(input), to: CreateSighting
 
   @spec list_sightings(integer()) :: [Sighting.t()]
   def list_sightings(log_id) do

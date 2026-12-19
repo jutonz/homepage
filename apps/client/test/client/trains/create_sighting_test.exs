@@ -1,6 +1,7 @@
 defmodule Client.Trains.CreateSightingTest do
   use Client.DataCase, async: true
   alias Client.Trains
+  alias Client.Trains.SightingInput
 
   describe "create_sighting/1" do
     test "creates a sighting for an existing engine" do
@@ -14,7 +15,8 @@ defmodule Client.Trains.CreateSightingTest do
         |> Map.put(:numbers, [engine.number])
         |> Map.put(:user_id, user.id)
 
-      {:ok, sighting} = Trains.create_sighting(params)
+      {:ok, input} = SightingInput.new(params)
+      {:ok, sighting} = Trains.create_sighting(input)
 
       assert sighting.cars == params[:cars]
       assert sighting.direction == params[:direction]
@@ -41,7 +43,8 @@ defmodule Client.Trains.CreateSightingTest do
         |> Map.put(:numbers, [engine_number])
         |> Map.put(:user_id, user.id)
 
-      {:ok, _sighting} = Trains.create_sighting(params)
+      {:ok, input} = SightingInput.new(params)
+      {:ok, _sighting} = Trains.create_sighting(input)
 
       assert Trains.get_engine_by_number(engine_number)
     end
@@ -58,7 +61,8 @@ defmodule Client.Trains.CreateSightingTest do
         |> Map.put(:numbers, [engine_number1, engine_number2])
         |> Map.put(:user_id, user.id)
 
-      {:ok, sighting} = Trains.create_sighting(params)
+      {:ok, input} = SightingInput.new(params)
+      {:ok, sighting} = Trains.create_sighting(input)
 
       sighting = sighting |> Repo.preload(:engines)
       engine_numbers = Enum.map(sighting.engines, & &1.number)
