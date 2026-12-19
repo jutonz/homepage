@@ -2,6 +2,11 @@ defmodule Client.Soap.IngredientCreator do
   alias Client.Soap
   alias Client.Soap.Order
 
+  @spec create(map(), integer()) ::
+          {:ok,
+           {:ok, Client.Soap.Ingredient.t()}
+           | {:error, Ecto.Changeset.t(Client.Soap.Ingredient.t())}}
+          | {:error, String.t() | Ecto.Changeset.t()}
   def create(%{"order_id" => order_id} = attrs, user_id) do
     with {:ok, order} <- get_order(user_id, order_id),
          {:ok, overheads} <- calculate_overheads(order),

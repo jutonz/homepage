@@ -24,7 +24,7 @@ defmodule ClientWeb.Soap.BatchView do
     end
   end
 
-  @spec cost_of_32oz(Client.Soap.Batch.t()) :: String.t()
+  @spec cost_of_32oz(Client.Soap.Batch.t()) :: String.t() | Money.t()
   def cost_of_32oz(%{amount_produced: nil}),
     do: "n/a"
 
