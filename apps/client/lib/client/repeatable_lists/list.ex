@@ -8,6 +8,15 @@ defmodule Client.RepeatableLists.List do
     Item
   }
 
+  @type t :: %__MODULE__{
+          id: binary() | nil,
+          name: String.t() | nil,
+          description: String.t() | nil,
+          template_id: binary() | nil,
+          inserted_at: NaiveDateTime.t() | nil,
+          updated_at: NaiveDateTime.t() | nil
+        }
+
   @primary_key {:id, :binary_id, autogenerate: true}
 
   schema "repeatable_lists" do
@@ -23,6 +32,7 @@ defmodule Client.RepeatableLists.List do
   @optional_fields ~w[description]a
   @required_fields ~w[name template_id]a
 
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(list, attrs) do
     list
     |> cast(attrs, @optional_fields ++ @required_fields)

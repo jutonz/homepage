@@ -5,10 +5,12 @@ defmodule Client.RepeatableLists.CreateListFromTemplate do
 
   alias Client.RepeatableLists.{
     List,
+    Template,
     TemplateItem,
     TemplateSection
   }
 
+  @spec perform(Template.t(), map()) :: {:ok, List.t()} | {:error, term()}
   def perform(template, list_params) do
     list_params =
       Map.merge(list_params, %{
