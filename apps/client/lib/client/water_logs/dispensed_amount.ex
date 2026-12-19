@@ -1,8 +1,8 @@
 defmodule Client.WaterLogs.DispensedAmount do
   @type t :: %__MODULE__{
-          date: DateTime.t() | nil,
+          date: Date.t() | nil,
           amount: non_neg_integer() | nil,
-          percentage: non_neg_integer() | nil
+          percentage: number() | nil
         }
 
   defstruct date: nil,
@@ -46,25 +46,21 @@ defmodule Client.WaterLogs.DispensedAmount do
         [zone, start_at, end_at, uuid, scope.user.id]
       )
 
-    amounts =
-      Enum.map(response.rows, fn [date, amount] ->
-        %__MODULE__{
-          date: date,
-          amount: amount
-        }
-      end)
+    response.rows
+    |> Enum.map(fn [date, amount] -> %__MODULE__{date: date, amount: amount} end)
+    |> with_percentages()
+  end
 
+  @spec with_percentages([t()]) :: [t()]
+  def with_percentages(amounts) do
     max_amount = amounts |> Enum.map(& &1.amount) |> Enum.max()
 
-    Enum.map(amounts, fn amount ->
-      percentage =
-        if amount.amount == 0 do
-          0
-        else
-          amount.amount / max_amount * 100
-        end
+    Enum.map(amounts, fn
+      %__MODULE__{amount: amount} = dispensed when amount == 0 ->
+        %{dispensed | percentage: 0}
 
-      Map.put(amount, :percentage, percentage)
+      dispensed ->
+        %{dispensed | percentage: dispensed.amount / max_amount * 100}
     end)
   end
 end

@@ -118,6 +118,39 @@ defmodule Client.WaterLogs.DispensedAmountTest do
     end
   end
 
+  describe "with_percentages/1" do
+    test "gives each amount as a percentage of the largest amount" do
+      amounts = [
+        %DispensedAmount{date: ~D[2026-12-17], amount: 400},
+        %DispensedAmount{date: ~D[2026-12-18], amount: 100}
+      ]
+
+      assert [
+               %DispensedAmount{date: ~D[2026-12-17], amount: 400, percentage: 100.0},
+               %DispensedAmount{date: ~D[2026-12-18], amount: 100, percentage: 25.0}
+             ] == DispensedAmount.with_percentages(amounts)
+    end
+
+    test "gives a zero amount a zero percentage" do
+      amounts = [
+        %DispensedAmount{date: ~D[2026-12-17], amount: 0},
+        %DispensedAmount{date: ~D[2026-12-18], amount: 0}
+      ]
+
+      assert [
+               %DispensedAmount{amount: 0, percentage: 0},
+               %DispensedAmount{amount: 0, percentage: 0}
+             ] = DispensedAmount.with_percentages(amounts)
+    end
+
+    test "gives a float zero amount a zero percentage" do
+      amounts = [%DispensedAmount{date: ~D[2026-12-18], amount: 0.0}]
+
+      assert [%DispensedAmount{amount: +0.0, percentage: 0}] =
+               DispensedAmount.with_percentages(amounts)
+    end
+  end
+
   defp timezone do
     "America/New_York"
   end
