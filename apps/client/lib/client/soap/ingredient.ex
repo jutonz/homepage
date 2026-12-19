@@ -3,8 +3,16 @@ defmodule Client.Soap.Ingredient do
   import Ecto.Changeset
 
   @type t :: %__MODULE__{
+          id: integer() | nil,
+          order_id: integer() | nil,
           name: String.t() | nil,
-          depleted_at: DateTime.t()
+          material_cost: Money.t() | nil,
+          overhead_cost: Money.t() | nil,
+          total_cost: Money.t() | nil,
+          quantity: integer() | nil,
+          depleted_at: DateTime.t() | nil,
+          inserted_at: NaiveDateTime.t() | nil,
+          updated_at: NaiveDateTime.t() | nil
         }
 
   schema "soap_ingredients" do
@@ -37,6 +45,7 @@ defmodule Client.Soap.Ingredient do
   ]a
   @optional_attrs ~w[depleted_at]a
   @attrs @required_attrs ++ @optional_attrs
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(ingredient, attrs \\ %{}) do
     ingredient
     |> cast(attrs, @attrs)

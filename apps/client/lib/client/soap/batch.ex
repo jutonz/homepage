@@ -3,7 +3,12 @@ defmodule Client.Soap.Batch do
   import Ecto.Changeset
 
   @type t :: %__MODULE__{
-          name: String.t() | nil
+          id: integer() | nil,
+          user_id: integer() | nil,
+          name: String.t() | nil,
+          amount_produced: integer() | nil,
+          inserted_at: NaiveDateTime.t() | nil,
+          updated_at: NaiveDateTime.t() | nil
         }
 
   schema "soap_batches" do
@@ -14,6 +19,7 @@ defmodule Client.Soap.Batch do
     timestamps()
   end
 
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(batch, attrs \\ %{}) do
     batch
     |> cast(attrs, optional_fields() ++ required_fields())

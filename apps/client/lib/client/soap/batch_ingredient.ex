@@ -13,8 +13,15 @@ defmodule Client.Soap.BatchIngredient do
   }
 
   @type t :: %__MODULE__{
+          id: integer() | nil,
+          ingredient_id: integer() | nil,
+          batch_id: integer() | nil,
           amount_used: integer() | nil,
-          user_id: integer() | nil
+          material_cost: Money.t() | nil,
+          user_id: integer() | nil,
+          name: String.t() | nil,
+          overhead_cost: Money.t() | nil,
+          total_cost: Money.t() | nil
         }
 
   schema "soap_batch_ingredients" do
@@ -29,12 +36,14 @@ defmodule Client.Soap.BatchIngredient do
     field(:total_cost, Money.Ecto.Amount.Type, virtual: true)
   end
 
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(batch_ingredient, attrs \\ %{}) do
     batch_ingredient
     |> cast(attrs, ~w[batch_id ingredient_id user_id amount_used material_cost]a)
     |> validate_required(~w[batch_id ingredient_id user_id amount_used]a)
   end
 
+  @spec material_cost(number(), Money.t(), number()) :: Money.t()
   def material_cost(total_amount, total_cost, amount_used) do
     cost_per_gram =
       total_cost
@@ -49,6 +58,7 @@ defmodule Client.Soap.BatchIngredient do
     |> Money.new()
   end
 
+  @spec overhead_cost(Money.t(), number()) :: Money.t()
   def overhead_cost(total_overhead_cost, amount_used) do
     total_overhead_cost
     |> Money.to_decimal()

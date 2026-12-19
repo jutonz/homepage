@@ -7,9 +7,7 @@ deliberate = [
 baseline = [
   food_logs: [],
   water_logs: [],
-  soap: [
-    {"lib/client_web/views/soap/batch_view.ex", :missing_range, 27}
-  ],
+  soap: [],
   trains: [],
   repeatable_lists: [],
   api_tokens: [],

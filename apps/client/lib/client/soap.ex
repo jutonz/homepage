@@ -14,16 +14,19 @@ defmodule Client.Soap do
   # Index
   ##############################################################################
 
+  @spec list_batches(integer()) :: [Batch.t()]
   def list_batches(user_id) do
     query = from(r in Batch, where: r.user_id == ^user_id)
     Repo.all(query)
   end
 
+  @spec list_orders(integer()) :: [Order.t()]
   def list_orders(user_id) do
     query = from(r in Order, where: r.user_id == ^user_id)
     Repo.all(query)
   end
 
+  @spec list_ingredients(integer()) :: [Ingredient.t()]
   def list_ingredients(user_id) do
     query =
       from(
@@ -41,27 +44,44 @@ defmodule Client.Soap do
   # Changesets
   ##############################################################################
 
+  @spec new_batch_changeset() :: Ecto.Changeset.t(Batch.t())
+  @spec new_batch_changeset(map()) :: Ecto.Changeset.t(Batch.t())
   def new_batch_changeset(attrs \\ %{}),
     do: Batch.changeset(%Batch{}, attrs)
 
+  @spec batch_changeset(Batch.t()) :: Ecto.Changeset.t(Batch.t())
+  @spec batch_changeset(Batch.t(), map()) :: Ecto.Changeset.t(Batch.t())
   def batch_changeset(batch, attrs \\ %{}),
     do: Batch.changeset(batch, attrs)
 
+  @spec new_order_changeset() :: Ecto.Changeset.t(Order.t())
+  @spec new_order_changeset(map()) :: Ecto.Changeset.t(Order.t())
   def new_order_changeset(attrs \\ %{}),
     do: Order.changeset(%Order{}, attrs)
 
+  @spec order_changeset(Order.t()) :: Ecto.Changeset.t(Order.t())
+  @spec order_changeset(Order.t(), map()) :: Ecto.Changeset.t(Order.t())
   def order_changeset(order, attrs \\ %{}),
     do: Order.changeset(order, attrs)
 
+  @spec new_ingredient_changeset() :: Ecto.Changeset.t(Ingredient.t())
+  @spec new_ingredient_changeset(map()) :: Ecto.Changeset.t(Ingredient.t())
   def new_ingredient_changeset(attrs \\ %{}),
     do: Ingredient.changeset(%Ingredient{}, attrs)
 
+  @spec ingredient_changeset(Ingredient.t()) :: Ecto.Changeset.t(Ingredient.t())
+  @spec ingredient_changeset(Ingredient.t(), map()) :: Ecto.Changeset.t(Ingredient.t())
   def ingredient_changeset(ingredient, attrs \\ %{}),
     do: Ingredient.changeset(ingredient, attrs)
 
+  @spec new_batch_ingredient_changeset() :: Ecto.Changeset.t(BatchIngredient.t())
+  @spec new_batch_ingredient_changeset(map()) :: Ecto.Changeset.t(BatchIngredient.t())
   def new_batch_ingredient_changeset(attrs \\ %{}),
     do: BatchIngredient.changeset(%BatchIngredient{}, attrs)
 
+  @spec batch_ingredient_changeset(BatchIngredient.t()) :: Ecto.Changeset.t(BatchIngredient.t())
+  @spec batch_ingredient_changeset(BatchIngredient.t(), map()) ::
+          Ecto.Changeset.t(BatchIngredient.t())
   def batch_ingredient_changeset(batch_ingredient, attrs \\ %{}),
     do: BatchIngredient.changeset(batch_ingredient, attrs)
 
@@ -69,15 +89,22 @@ defmodule Client.Soap do
   # Create
   ##############################################################################
 
+  @spec create_batch(map()) :: {:ok, Batch.t()} | {:error, Ecto.Changeset.t(Batch.t())}
   def create_batch(attrs),
     do: attrs |> new_batch_changeset() |> Repo.insert()
 
+  @spec create_order(map()) :: {:ok, Order.t()} | {:error, Ecto.Changeset.t(Order.t())}
   def create_order(attrs),
     do: attrs |> new_order_changeset() |> Repo.insert()
 
+  @spec create_ingredient(map(), integer()) ::
+          {:ok, {:ok, Ingredient.t()} | {:error, Ecto.Changeset.t(Ingredient.t())}}
+          | {:error, String.t() | Ecto.Changeset.t()}
   def create_ingredient(attrs, user_id),
     do: IngredientCreator.create(attrs, user_id)
 
+  @spec create_batch_ingredient(map()) ::
+          {:ok, Ingredient.t()} | {:error, String.t() | Ecto.Changeset.t()}
   def create_batch_ingredient(attrs),
     do: attrs |> new_batch_ingredient_changeset() |> BatchIngredient.insert()
 
@@ -85,6 +112,7 @@ defmodule Client.Soap do
   # Get
   ##############################################################################
 
+  @spec get_batch(integer(), integer()) :: Batch.t() | nil
   def get_batch(user_id, id) do
     query =
       from(r in Batch,
@@ -95,6 +123,7 @@ defmodule Client.Soap do
     Repo.one(query)
   end
 
+  @spec get_batch_with_ingredients(integer(), integer()) :: Batch.t() | nil
   def get_batch_with_ingredients(user_id, id) do
     case get_batch(user_id, id) do
       nil -> nil
@@ -102,6 +131,7 @@ defmodule Client.Soap do
     end
   end
 
+  @spec get_batch_ingredients(integer()) :: [BatchIngredient.t()]
   def get_batch_ingredients(batch_id) do
     query =
       from(
@@ -153,6 +183,7 @@ defmodule Client.Soap do
     end)
   end
 
+  @spec get_batch_ingredient(integer(), integer(), integer()) :: BatchIngredient.t() | nil
   def get_batch_ingredient(user_id, batch_id, batch_ingredient_id) do
     query =
       from(
@@ -167,6 +198,7 @@ defmodule Client.Soap do
     Repo.one(query)
   end
 
+  @spec get_order(integer(), integer()) :: Order.t() | nil
   def get_order(user_id, id) do
     query =
       from(r in Order,
@@ -177,14 +209,21 @@ defmodule Client.Soap do
     Repo.one(query)
   end
 
+  @spec get_order_with_ingredients(integer(), integer()) :: Order.t() | nil
   def get_order_with_ingredients(user_id, id) do
     preload_query = from(i in Ingredient, order_by: i.id)
 
-    user_id
-    |> get_order(id)
-    |> Repo.preload(ingredients: preload_query)
+    query =
+      from(r in Order,
+        where: r.user_id == ^user_id,
+        where: r.id == ^id,
+        preload: [ingredients: ^preload_query]
+      )
+
+    Repo.one(query)
   end
 
+  @spec get_order_ingredient(integer(), integer(), integer()) :: Ingredient.t() | nil
   def get_order_ingredient(user_id, order_id, ingredient_id) do
     query =
       from(
@@ -199,6 +238,7 @@ defmodule Client.Soap do
     Repo.one(query)
   end
 
+  @spec get_ingredient(integer(), integer()) :: Ingredient.t() | nil
   def get_ingredient(user_id, ingredient_id) do
     query =
       from(
@@ -216,15 +256,21 @@ defmodule Client.Soap do
   # Update
   ##############################################################################
 
+  @spec update_batch(Batch.t(), map()) :: {:ok, Batch.t()} | {:error, Ecto.Changeset.t(Batch.t())}
   def update_batch(batch, params),
     do: batch |> batch_changeset(params) |> Repo.update()
 
+  @spec update_order(Order.t(), map()) :: {:ok, Order.t()} | {:error, Ecto.Changeset.t(Order.t())}
   def update_order(order, params),
     do: order |> order_changeset(params) |> Repo.update()
 
+  @spec update_ingredient(Ingredient.t(), map()) ::
+          {:ok, Ingredient.t()} | {:error, Ecto.Changeset.t(Ingredient.t())}
   def update_ingredient(ingredient, params),
     do: ingredient |> ingredient_changeset(params) |> Repo.update()
 
+  @spec update_batch_ingredient(BatchIngredient.t(), map()) ::
+          {:ok, BatchIngredient.t()} | {:error, Ecto.Changeset.t() | String.t()}
   def update_batch_ingredient(batch_ingredient, params),
     do: batch_ingredient |> batch_ingredient_changeset(params) |> BatchIngredient.update()
 
@@ -232,12 +278,18 @@ defmodule Client.Soap do
   # Delete
   ##############################################################################
 
+  @spec delete_batch(integer(), integer()) ::
+          {:ok, Batch.t()} | {:error, Ecto.Changeset.t(Batch.t())}
   def delete_batch(user_id, id),
     do: user_id |> get_batch(id) |> Repo.delete()
 
+  @spec delete_order(integer(), integer()) ::
+          {:ok, Order.t()} | {:error, Ecto.Changeset.t(Order.t())}
   def delete_order(user_id, id),
     do: user_id |> get_order(id) |> Repo.delete()
 
+  @spec delete_batch_ingredient(integer(), integer(), integer()) ::
+          {:ok, BatchIngredient.t()} | {:error, Ecto.Changeset.t(BatchIngredient.t())}
   def delete_batch_ingredient(user_id, batch_id, id) do
     user_id
     |> get_batch_ingredient(batch_id, id)
