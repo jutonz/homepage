@@ -7,7 +7,14 @@ defmodule Client.RepeatableLists.TemplateSection do
     TemplateItem
   }
 
-  @type t :: %__MODULE__{}
+  @type t :: %__MODULE__{
+          id: binary() | nil,
+          name: String.t() | nil,
+          position: integer() | nil,
+          template_id: binary() | nil,
+          inserted_at: NaiveDateTime.t() | nil,
+          updated_at: NaiveDateTime.t() | nil
+        }
 
   @primary_key {:id, :binary_id, autogenerate: true}
 
@@ -23,7 +30,7 @@ defmodule Client.RepeatableLists.TemplateSection do
   @optional_fields ~w[]a
   @required_fields ~w[name template_id]a
 
-  @spec changeset(__MODULE__.t(), map()) :: Ecto.Changeset.t()
+  @spec changeset(t(), map()) :: Ecto.Changeset.t(t())
   def changeset(section, attrs) do
     section
     |> cast(attrs, @optional_fields ++ @required_fields)
