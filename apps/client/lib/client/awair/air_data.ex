@@ -1,6 +1,24 @@
 defmodule Client.Awair.AirData do
   use Ecto.Schema
 
+  @type t :: %__MODULE__{
+          abs_humid: float() | nil,
+          co2: float() | nil,
+          co2_est: integer() | nil,
+          co2_est_baseline: integer() | nil,
+          dew_point: float() | nil,
+          humid: float() | nil,
+          pm10_est: integer() | nil,
+          pm25: integer() | nil,
+          score: integer() | nil,
+          temp: float() | nil,
+          timestamp: DateTime.t() | nil,
+          voc: integer() | nil,
+          voc_baseline: integer() | nil,
+          voc_ethanol_raw: integer() | nil,
+          voc_h2_raw: integer() | nil
+        }
+
   @derive {
     JSON.Encoder,
     only: ~w[
@@ -30,6 +48,7 @@ defmodule Client.Awair.AirData do
 
   @req_options Application.compile_env(:client, :awair, [])[:req_options] || []
   @path "/air-data/latest"
+  @spec latest(String.t()) :: {:ok, t()} | {:error, term()} | term()
   def latest(host) do
     [
       base_url: host,
@@ -41,6 +60,7 @@ defmodule Client.Awair.AirData do
     |> parse_response()
   end
 
+  @spec from_json(map()) :: t()
   def from_json(json) do
     fields = __MODULE__.__schema__(:fields)
 
