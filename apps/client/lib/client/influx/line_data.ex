@@ -1,9 +1,17 @@
 defmodule Client.Influx.LineData do
+  @type t :: %__MODULE__{
+          measurement: String.t() | nil,
+          tags: %{optional(String.t()) => term()},
+          values: %{optional(String.t()) => term()},
+          timestamp: DateTime.t() | nil
+        }
+
   defstruct measurement: nil,
             tags: %{},
             values: %{},
             timestamp: nil
 
+  @spec to_string(t()) :: String.t()
   def to_string(line_data = %__MODULE__{}) do
     [
       "#{line_data.measurement},#{map_to_line(line_data.tags)}",

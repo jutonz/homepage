@@ -2,6 +2,8 @@ defmodule Client.Influx do
   require Logger
 
   @path "/api/v2/write"
+  @spec write(Client.Influx.LineData.t(), String.t()) ::
+          {:ok, Req.Response.t()} | {:error, Req.Response.t() | Exception.t()}
   def write(line_data, bucket) do
     [
       method: :post,
